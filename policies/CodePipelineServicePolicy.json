@@ -1,0 +1,44 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Action": [
+				"logs:CreateLogGroup",
+				"logs:CreateLogStream",
+				"logs:PutLogEvents",
+				"s3:*"
+			],
+			"Resource": "*",
+			"Effect": "Allow"
+		},
+		{
+			"Action": [
+				"codebuild:BatchGetBuilds",
+				"codebuild:StartBuild",
+				"codebuild:StopBuild"
+			],
+			"Resource": "arn:aws:codebuild:*:*:project/MyWebAppBuild",
+			"Effect": "Allow"
+		},
+		{
+			"Action": [
+				"codedeploy:CreateDeployment",
+				"codedeploy:GetApplicationRevision",
+				"codedeploy:GetDeployment",
+				"codedeploy:GetDeploymentConfig",
+				"codedeploy:RegisterApplicationRevision"
+			],
+			"Resource": [
+				"arn:aws:codedeploy:*:*:application:MyWebAppDeploy",
+				"arn:aws:codedeploy:*:*:deploymentconfig:*",
+				"arn:aws:codedeploy:*:*:deploymentgroup:MyWebAppDeploy/MyWebAppDeployGroup"
+			],
+			"Effect": "Allow"
+		},
+		{
+			"Action": "codepipeline:StartPipelineExecution",
+			"Resource": "arn:aws:codepipeline:*:*:MyWebAppPipeline",
+			"Effect": "Allow"
+		}
+	]
+}
