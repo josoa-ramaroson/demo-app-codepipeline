@@ -1,0 +1,19 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Action": "codepipeline:StartPipelineExecution",
+			"Resource": "arn:aws:codepipeline:*:*:MyWebAppPipeline",
+			"Effect": "Allow"
+		},
+		{
+			"Action": [
+				"events:TagResource",
+				"events:UntagResource",
+				"tag:*"
+			],
+			"Resource": "*",
+			"Effect": "Allow"
+		}
+	]
+}
