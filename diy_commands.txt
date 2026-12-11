@@ -1,0 +1,9 @@
+## Command 1: Zip up all the source code into a new archive ##
+zip -r MyWebAppDemo.zip *
+
+
+## Command 2: Store the name of the source code bucket into a variable ##
+source_bucket=`aws s3 ls | cut -d " " -f3 | grep source-code`
+
+## Command 3: Upload the updated archive to the source bucket
+aws s3 cp MyWebAppDemo.zip s3://$source_bucket/MyWebAppDemo.zip
